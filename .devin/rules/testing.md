@@ -41,8 +41,10 @@ Do ask for help if you are going in circles and not getting the tests to pass.
 
 NEVER run `quarkus dev` or `mvn quarkus:dev` yourself. If you need the server to be running, ask the user to start it.
 NEVER kill quarkus yourself, always ask the user to do that.
+For e2e tests, the user ensures a server is running on port 8900 — run `npx playwright test` in `e2e-tests` with `BASE_URL` unset (do not build/package the app and do not use `start-e2e-server.sh`).
 
 If the test requires transactions, consider the following, or alternatively use the class `TestTransactionHelper`. From the quarkus documentation:
   - You can use the standard Quarkus @Transactional annotation on tests, but this means that the changes your test makes to the database will be persistent. If you want any changes made to be rolled back at the end of the test you can use the `io.quarkus.test.TestTransaction` annotation. This will run the test method in a transaction, but roll it back once the test method is complete to revert any database changes.
 
 Initial test data is seeded using `src/test/resources/db/migration/R__01__test_defaults.sql`. Also consider using the class `TestDatabaseResetHelper` to reset the database before each test, if the test is hard to make stable.
+
