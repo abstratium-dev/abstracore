@@ -13,6 +13,16 @@ The schema is compatible with both MySQL and H2 databases and follows a naming c
 ```mermaid
 erDiagram
     T_... ||--o{ T_credentials : "has"
+    T_contact {
+        varchar(36) id PK
+        varchar(255) name
+        varchar(100) country
+        varchar(255) email
+        text query
+        varchar(100) context
+        varchar(45) ip_address
+        timestamp created_at
+    }
 ```
 
 ## Table Descriptions
@@ -45,6 +55,23 @@ The `T_TODO` table stores ...
 
 **Default Data:**
 - TODO if there is any
+
+### T_contact
+
+The `T_contact` table stores messages submitted through the public contact form
+(`POST /public/contact`). Submissions are anonymous — the table is global and
+deliberately has no `org_id` tenant discriminator (see
+`dev.abstratium.core.non_multitenant`). It exists to give the site operator an
+audit trail of contact requests, independent of the notification email that is
+also sent.
+
+**Indices:**
+- `I_contact_email`: lookups by submitter address
+- `I_contact_created_at`: chronological listing / retention clean-up
+
+### T_demo
+
+Demo table from the project template; replace or remove downstream.
 
 ## Naming Conventions
 

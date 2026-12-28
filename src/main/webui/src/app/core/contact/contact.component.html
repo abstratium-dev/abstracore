@@ -1,0 +1,60 @@
+<div class="container">
+    <div class="page-header">
+        <h1>Contact</h1>
+    </div>
+
+    @if (submitted()) {
+        <div class="success-box" data-testid="contact-success">
+            <p>Thank you for your message. We will get back to you as soon as possible.</p>
+        </div>
+    } @else {
+        @if (error()) {
+            <div class="error-box" data-testid="contact-error">
+                <p>{{ error() }}</p>
+            </div>
+        }
+
+        <form class="form-container contact-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate data-testid="contact-form">
+            <h2>Send us a message</h2>
+
+            <div class="form-group">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" type="text" formControlName="name" autocomplete="name" maxlength="255">
+                @if (isInvalid('name')) {
+                    <span class="error">Please enter your name (max 255 characters).</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="contact-country">Country</label>
+                <input id="contact-country" type="text" formControlName="country" autocomplete="country-name" maxlength="100">
+                @if (isInvalid('country')) {
+                    <span class="error">Please enter your country (max 100 characters).</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" type="email" formControlName="email" autocomplete="email" maxlength="255">
+                @if (isInvalid('email')) {
+                    <span class="error">Please enter a valid email address (max 255 characters).</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="contact-query">Message</label>
+                <textarea id="contact-query" formControlName="query" maxlength="5000" rows="8"></textarea>
+                @if (isInvalid('query')) {
+                    <span class="error">Please enter your message (max 5000 characters).</span>
+                }
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" [disabled]="submitting()">
+                    {{ submitting() ? 'Sending…' : 'Send' }}
+                </button>
+                <button type="button" class="btn-secondary" (click)="goBack()">Back</button>
+            </div>
+        </form>
+    }
+</div>

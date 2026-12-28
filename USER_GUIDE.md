@@ -115,6 +115,14 @@ _Replace all `TODO_...` values with the values generated above.
    - `ABSTRA_BRAND_LOGO_ALT`: Alt text for the header logo image. Defaults to `Abstratium Logo`.
    - `ABSTRA_BRAND_NAME`: Brand name text shown next to the logo in the header. Defaults to `ABSTRATIUM`.
    - `ABSTRA_LEGAL_CONTENT_FILE`: **Required for non-abstratium deployments.** Absolute path inside the container to an HTML file containing your organisation's legal page content. When set, this file's contents are served to the frontend and displayed instead of the built-in abstratium legal text — with no misconfiguration warnings. If this variable is not set and the deployment is not on `abstratium.dev`, the legal page will display a prominent error warning to users, and the home page will display a disclaimer stating that abstratium is not responsible for this deployment. Example: `-e ABSTRA_LEGAL_CONTENT_FILE=/config/legal.html -v /host/legal.html:/config/legal.html`.
+   - `EMAIL_FROM`: Sender address of outgoing mail (e.g. contact form notifications). Defaults to `contact@abstratium.dev`.
+   - `SMTP_HOST`: SMTP server host for outgoing mail. Defaults to `localhost`.
+   - `SMTP_PORT`: SMTP server port. Defaults to `587`.
+   - `SMTP_START_TLS`: STARTTLS mode (`REQUIRED`, `DISABLED`, etc.). Defaults to `REQUIRED`.
+   - `SMTP_USERNAME`: SMTP login; also the fallback recipient for contact form notifications.
+   - `SMTP_PASSWORD`: SMTP password.
+   - `SMTP_AUTH_METHODS`: SASL mechanisms for SMTP auth. Defaults to `DIGEST-MD5 CRAM-SHA256 CRAM-SHA1 CRAM-MD5 PLAIN LOGIN`.
+   - `CONTACT_MAIL_TO`: Recipient of contact form notification mails. Falls back to `SMTP_USERNAME` when unset.
    - `TODO_ENV_VAR_NAME`: TODO
 
 

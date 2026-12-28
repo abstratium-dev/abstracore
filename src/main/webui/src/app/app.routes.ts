@@ -14,6 +14,7 @@ export const routes: Routes = [
   { path: 'demo',       component: DemoComponent,     canActivate: [authGuard] },
   { path: 'TODO',       component: TodoComponent,     canActivate: [authGuard] },
   { path: 'legal',      component: LegalComponent },
+  { path: 'contact',    loadComponent: () => import('./core/contact/contact.component').then(m => m.ContactComponent) },
 
   { path: 'signed-in',  component: SignedInComponent, canActivate: [authGuard] },
   { path: 'signed-out', component: SignedOutComponent },
