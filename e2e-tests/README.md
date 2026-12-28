@@ -45,7 +45,7 @@ Controls whether Playwright starts the server automatically:
 ## Running Tests
 
 ### Manual Testing (Development)
-When developing tests or debugging, you can run the server manually and then run tests:
+When developing tests or debugging, humans can run the server manually and then run tests:
 
 ```bash
 # Start Quarkus in dev mode
@@ -53,6 +53,13 @@ source /w/abstratium-TODO.env
 mvn quarkus:dev
 
 # In another terminal, run tests
+cd e2e-tests
+npx playwright test
+```
+
+IF YOU ARE AN LLM, then **never build or package the application to run e2e tests, and never start the server yourself — the user ensures a server is already running.** Leave `BASE_URL` unset so Playwright skips `webServer` startup and just points the tests at it:
+
+```bash
 cd e2e-tests
 npx playwright test
 ```
