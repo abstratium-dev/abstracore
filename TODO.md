@@ -88,4 +88,22 @@ Your nginx is also adding security headers that conflict with the app's:
   - use # Disable OIDC tenant in test mode to allow @TestSecurity to work without 302 redirects
         %test.quarkus.oidc.tenant-enabled=false
     in application.properties and then add     @TestSecurity(user = "testUser", roles = {Roles.USER})
-    to any tests that need security 
+    to any tests that need security
+
+- add this useful prompt to a file for future use:
+
+    i want to update the look and feel of this website - all pages, also the home page and pricing pages (there are no screenshots for them). the website needs to be attractive to UX and CX aficionados, people who want to analyse how usable a website is, and what experience their customers will have. redesign both dark and light modes, to make the site attractive. use industry practises like material design when selecting colors that match. choose a free google font and i will install it - tell me which one you want to use.
+
+    see ⁠styles.md , see ⁠DARK_MODE_IMPLEMENTATION.md
+
+- apply the following to fix checkboxes and radiobutton indentation / alignment
+
+- fix checkboxes and radiobuttons (taken from gitmaxant/website-analysis-with-personas), e.g. when managing clients
+
+    .form-group input:not([type="checkbox"]):not([type="radio"]),
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+    }
+
+
