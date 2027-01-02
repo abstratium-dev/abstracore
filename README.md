@@ -217,23 +217,13 @@ Please do not change the functionality of the application yet. Keep things like 
 
 # Second Prompt for LLM
 
-Remember to replace XXXXXX with the name of the entity that you want to replace. Like "partner".
-
 ```
-Using the description at the top of the @README.md file, replace the @Demo.java entity, @DemoService.java , @DemoResource.java  and all the related stuff in the @src/main/webui  folder like @demo.component.ts , etc.  with a new CRUD service for the XXXXXX entity.
+/create-feature-document   here are the basic requirements that i have for a new cicd tool that i want to create for my company. use this to create a number of feature documents that can be used to actually implement this product together with the @create-design-document  skill.
 
-That Entity should have the following properties:
+- TODO 1
+- TODO 2
 
-- name
-- description
-- website
-- phone
-- email
-- address
-- city
-- state
-- zip
-- country
+For the first feature, there are non-functional requirements, that we need to fully replace the @Demo.java entity, @DemoService.java , @DemoResource.java  and all the related stuff in the @src/main/webui  folder like @demo.component.ts , etc.  with new entities - they serve as placeholders and templates only. the existing flyway scripts for the Demo tables can be overwritten.
 ```
 
 # TODO later after implementing your first feature
