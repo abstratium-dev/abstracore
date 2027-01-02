@@ -8,8 +8,14 @@
 - `styles.md` tells an LLM what it needs to know about CSS style in angular.
 - `CONTROLLER_AND_MODEL.md` describes the design patterns used in the angular code.
 - `e2e-testing.md` describes how to run tests. Useful to combine this with the `playwright-cli` SKILLS.md file so that an LLM can "see" what is going on in the UI.
-
-- TODO continue describing other files here
+- `AUTHENTICATION_FLOW.md` describes the OIDC/BFF sign-in flow and how to troubleshoot it.
+- `BASELINE_VERSION_TRACKING.md` describes how the Abstracore baseline version is tracked in downstream projects.
+- `DATABASE.md` documents the database schema of this project.
+- `DEVELOPMENT_AND_TESTING.md` describes how to build, run, and test this project.
+- `HIBERNATE_DISCRIMINATOR_MULTITENANCY.md` explains the discriminator-based multi-tenancy model.
+- `MULTITENANCY_DESIGN.md` describes the overall multi-tenancy design.
+- `NATIVE_IMAGE_BUILD.md` describes how to build and run the native image.
+- `QUARKUS.md` contains the standard Quarkus getting-started notes for this project.
 
 ## Other tips and tricks
 
@@ -51,4 +57,5 @@ now create a user interface in the @product-definitions  folder. angular compone
 
 adhere to the conventions described in @CONTROLLER_AND_MODEL.md , @DARK_MODE_IMPLEMENTATION.md , @styles.md . add tests and run them after reading @testing.md .
 ```
+
 
